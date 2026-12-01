@@ -6,6 +6,7 @@ import { AuthService } from './auth.service';
 import { IntercomService } from './intercom.service';
 import { EnvConfig } from '../../config/cla-env-utils';
 import { AppSettings } from '../../config/app-settings';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -27,7 +28,7 @@ export class LfxHeaderService {
       },
       {
         title: 'CLA Manager Login',
-        url: EnvConfig.default[AppSettings.CORPORATE_CONSOLE_LINK_V2],
+        url: environment.companyLensURL,
       },
       {
         title: 'Developer',

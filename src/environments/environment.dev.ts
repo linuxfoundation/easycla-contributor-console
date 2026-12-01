@@ -12,4 +12,5 @@ export const environment = {
   intercomApiBase: 'https://api-iam.intercom.io',
   auth0IntercomClaim: 'http://lfx.dev/claims/intercom',
   auth0UsernameClaim: 'https://sso.linuxfoundation.org/claims/username',
+  companyLensURL: 'https://app.dev.lfx.dev/company',
 };
