@@ -23,7 +23,6 @@ export function rankOrganizations(
   return [...organizations].sort(
     (a, b) =>
       Number(startsWithTerm(b)) - Number(startsWithTerm(a)) ||
-      Number(!!b.has_b2b_account) - Number(!!a.has_b2b_account) ||
       name(a).localeCompare(name(b), undefined, { sensitivity: 'base' })
   );
 }

@@ -42,6 +42,27 @@ describe('ClaContributorService', () => {
         });
     });
 
+    describe('searchOrganization', () => {
+        it('returns only the companies that are in Salesforce', () => {
+            const company = (organization_name: string, has_b2b_account?: boolean) => ({ organization_name, has_b2b_account });
+            const httpClient = TestBed.inject(HttpClient);
+            spyOn(httpClient, 'get').and.returnValue(of({
+                list: [
+                    company('Acme Salesforce', true),
+                    company('Acme Not Salesforce', false),
+                    company('Acme Flag Missing'),
+                ]
+            }));
+            let names: string[];
+
+            service.searchOrganization('acme').subscribe((response) => {
+                names = response.list.map((organization) => organization.organization_name);
+            });
+
+            expect(names).toEqual(['Acme Salesforce']);
+        });
+    });
+
     describe('getLFXCorporateURL', () => {
         const repo = (repository_name: string) => ({ repository_name });
         const sfProject = (project_sfid: string, repos: any[] = []) => ({
