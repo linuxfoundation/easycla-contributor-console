@@ -4,6 +4,7 @@
 import {Injectable, isDevMode} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {Observable, Subject} from 'rxjs';
+import {map} from 'rxjs/operators';
 import {Project, ProjectModel} from '../models/project';
 import {UpdateUserModel, UserModel, UserFromTokenModel} from '../models/user';
 import {AlertService} from 'src/app/shared/services/alert.service';
@@ -96,7 +97,13 @@ export class ClaContributorService {
       url += 'websiteName=' + organizationWebsite;
     }
     url += '&include-signing-entity-name=false';
-    return this.httpClient.get<OrganizationListModel>(url);
+    // Contributors are offered only the companies that are in Salesforce.
+    return this.httpClient.get<OrganizationListModel>(url).pipe(
+      map((response) => ({
+        ...response,
+        list: response.list.filter((organization) => organization.has_b2b_account),
+      }))
+    );
   }
 
   getClearBitData(organizationWebsite: string): Observable<ClearBitModel> {

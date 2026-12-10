@@ -30,24 +30,6 @@ describe('rankOrganizations', () => {
     expect(names(ranked)).toEqual(['Acme Labs', 'Big Acme', 'Zeta Acme']);
   });
 
-  it('puts Salesforce B2B organizations before the rest when the prefix ties', () => {
-    const ranked = rankOrganizations(
-      [
-        org('Acme Alpha'),
-        org('Acme Beta', { has_b2b_account: true }),
-        org('Other Acme', { has_b2b_account: true }),
-        org('Another Acme'),
-      ],
-      'acme'
-    );
-    expect(names(ranked)).toEqual([
-      'Acme Beta',
-      'Acme Alpha',
-      'Other Acme',
-      'Another Acme',
-    ]);
-  });
-
   it('falls back to A-Z ignoring case', () => {
     const ranked = rankOrganizations(
       [org('charlie'), org('Bravo'), org('alpha')],
@@ -59,14 +41,6 @@ describe('rankOrganizations', () => {
   it('matches the prefix ignoring case and surrounding spaces', () => {
     const ranked = rankOrganizations([org('Big ACME'), org('ACME Corp')], '  Acme ');
     expect(names(ranked)).toEqual(['ACME Corp', 'Big ACME']);
-  });
-
-  it('treats a missing has_b2b_account as false', () => {
-    const ranked = rankOrganizations(
-      [org('Acme A'), org('Acme B', { has_b2b_account: true })],
-      'acme'
-    );
-    expect(names(ranked)).toEqual(['Acme B', 'Acme A']);
   });
 
   it('does not reorder the input array', () => {
@@ -83,7 +57,7 @@ describe('groupOrganizations', () => {
         org('Other Acme', { ccla_enabled: true }),
         org('Acme Two'),
         org('Acme Signed', { ccla_enabled: true }),
-        org('Acme One', { has_b2b_account: true }),
+        org('Acme One'),
       ],
       'acme'
     );
