@@ -126,6 +126,8 @@
     "semver": "^7.5.3",
     "fast-xml-parser": "^5.3.5",
     "simple-git": "^3.32.3",
+    "piscina": "^4.9.4",
+    "websocket-driver": "^0.8.3",
     "terser": "^5.14.2",
     "ua-parser-js": "^1.0.33",
     "underscore": "^1.13.1",

@@ -20,14 +20,6 @@ module.exports = env => {
       filename: '[name].js',
       libraryTarget: 'umd'
     },
-    module: {
-      rules: [
-        {
-          test: /\.js$/,
-          loaders: ['babel-loader']
-        }
-      ]
-    },
     plugins: [
       new webpack.DefinePlugin({
         HEADERS: JSON.stringify(securityHeaders)
