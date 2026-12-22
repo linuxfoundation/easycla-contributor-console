@@ -42,6 +42,33 @@ describe('ClaContributorService', () => {
         });
     });
 
+    describe('getOrganizationDetails', () => {
+        const sfid = '0014100000Te0yqQAB';
+
+        it('asks for the company row of the CLA Group when one is given', () => {
+            const httpClient = TestBed.inject(HttpClient);
+            spyOn(httpClient, 'get').and.returnValue(of({}));
+
+            service.getOrganizationDetails(sfid, '00000000-0000-4000-8000-000000000001').subscribe();
+
+            expect(httpClient.get).toHaveBeenCalledOnceWith(
+                new URL(service.baseURL + '/v3/company/external/' + sfid).toString() +
+                    '?projectID=00000000-0000-4000-8000-000000000001'
+            );
+        });
+
+        it('asks for the company alone without a CLA Group', () => {
+            const httpClient = TestBed.inject(HttpClient);
+            spyOn(httpClient, 'get').and.returnValue(of({}));
+
+            service.getOrganizationDetails(sfid).subscribe();
+
+            expect(httpClient.get).toHaveBeenCalledOnceWith(
+                new URL(service.baseURL + '/v3/company/external/' + sfid).toString()
+            );
+        });
+    });
+
     describe('searchOrganization', () => {
         it('returns only the companies that are in Salesforce', () => {
             const company = (organization_name: string, has_b2b_account?: boolean) => ({ organization_name, has_b2b_account });

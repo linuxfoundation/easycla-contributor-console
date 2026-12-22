@@ -188,7 +188,7 @@ export class CorporateDashboardComponent implements OnInit, OnDestroy {
 
   getOrganizationInformation() {
     this.claContributorService
-      .getOrganizationDetails(this.selectedCompany)
+      .getOrganizationDetails(this.selectedCompany, this.projectId)
       .subscribe(
         (response) => {
           this.organization = response;
