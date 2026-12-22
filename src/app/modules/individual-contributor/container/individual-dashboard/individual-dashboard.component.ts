@@ -60,7 +60,7 @@ export class IndividualDashboardComponent implements OnInit {
         }
       },
       (exception) => {
-        this.claContributorService.handleError(exception);
+        this.showRequestError(exception);
       }
     );
   }
@@ -86,7 +86,7 @@ export class IndividualDashboardComponent implements OnInit {
         }
       },
       (exception) => {
-        this.claContributorService.handleError(exception);
+        this.showRequestError(exception);
       }
     );
   }
@@ -114,5 +114,15 @@ export class IndividualDashboardComponent implements OnInit {
         this.alertService.error(error);
       }
     }
+  }
+
+  private showRequestError(exception: any) {
+    this.status = 'Failed';
+    const message = exception?.error?.Message || exception?.error?.message;
+    if (message) {
+      this.alertService.error(message);
+      return;
+    }
+    this.claContributorService.handleError(exception);
   }
 }
