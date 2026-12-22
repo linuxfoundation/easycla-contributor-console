@@ -122,8 +122,11 @@ export class ClaContributorService {
     return this.httpClient.get<OrganizationListModel>(url);
   }
 
-  getOrganizationDetails(companySFID: string): Observable<OrganizationModel> {
-    const url = this.getV3Endpoint('/v3/company/external/' + companySFID);
+  getOrganizationDetails(companySFID: string, projectId?: string): Observable<OrganizationModel> {
+    let url = this.getV3Endpoint('/v3/company/external/' + companySFID);
+    if (projectId) {
+      url += '?projectID=' + encodeURIComponent(projectId);
+    }
     return this.httpClient.get<OrganizationModel>(url);
   }
 

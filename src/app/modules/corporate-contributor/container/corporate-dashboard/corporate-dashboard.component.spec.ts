@@ -10,6 +10,8 @@ import { HttpClientModule } from '@angular/common/http';
 import { StorageService } from 'src/app/shared/services/storage.service';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { Organization } from 'src/app/core/models/organization';
+import { ClaContributorService } from 'src/app/core/services/cla-contributor.service';
+import { of } from 'rxjs';
 
 function org(
     name: string,
@@ -167,6 +169,21 @@ describe('CorporateDashboardComponent', () => {
         expect(component.selectedCompany).toBe(unsigned.organization_id);
         expect(component.form.controls.companyName.value).toBe('Acme Unsigned');
         expect(component.hasShowDropdown).toBe(false);
+    });
+
+    it('asks for the company row of the CLA Group the console was opened for', () => {
+        const claContributorService = TestBed.inject(ClaContributorService);
+        spyOn(claContributorService, 'getOrganizationDetails').and.returnValue(of({} as any));
+        spyOn(component, 'checkEmployeeSignature');
+        component.projectId = '00000000-0000-4000-8000-000000000001';
+        component.selectedCompany = '0014100000Te0yqQAB';
+
+        component.getOrganizationInformation();
+
+        expect(claContributorService.getOrganizationDetails).toHaveBeenCalledOnceWith(
+            '0014100000Te0yqQAB', '00000000-0000-4000-8000-000000000001'
+        );
+        expect(component.checkEmployeeSignature).toHaveBeenCalled();
     });
 
     it('renders every organization row as a keyboard-operable button', () => {
